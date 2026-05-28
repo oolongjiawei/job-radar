@@ -1,0 +1,138 @@
+# profile.yaml — single source of truth for your identity, experiences, and prefs.
+#
+# Quick start:
+#   1. cp data/profile.example.yaml data/profile.yaml
+#   2. Edit data/profile.yaml with your real info (it's gitignored)
+#   3. Bump `version` whenever you make non-trivial edits — the matcher
+#      stamps results with it, so old matches become visibly stale.
+
+version: "2026.01.01"
+last_updated: "2026-01-01"
+language: "en"
+
+identity:
+  display_name: "Your Name"          # appears on the resume
+  legal_name: ""                     # optional — for ATS forms / official docs
+  email: "you@example.com"
+  phone: ""
+  city: "Toronto"
+  country: "Canada"
+  linkedin: ""                       # full URL, e.g. https://linkedin.com/in/your-handle/
+  github: ""
+  portfolio: ""
+
+# ─────────────────────────────────────────────────────────
+# What you want to do next
+# ─────────────────────────────────────────────────────────
+targets:
+  roles:
+    - title: "Software Engineer"
+      keywords: ["Python", "backend"]
+      priority: 1
+  industries_preferred: []
+  industries_avoid: []
+  seniority: ["junior", "intermediate"]
+  career_narrative: |
+    A paragraph or two describing what kind of work you want next.
+    The matcher uses this for soft-signal matching beyond keyword overlap.
+
+# ─────────────────────────────────────────────────────────
+# Hard rules — jobs failing these get filtered out, never scored
+# ─────────────────────────────────────────────────────────
+hard_constraints:
+  work_authorization: ""             # e.g. "citizen", "permanent_resident", "work_permit"
+  countries_eligible: ["Canada"]
+  visa_sponsorship_needed: false
+  accepts_remote: true
+  accepts_hybrid: true
+  accepts_onsite_cities: ["Toronto"]
+  min_base_cad: null                 # e.g. 70000 — leave null to disable
+  employment_types_accept: ["full-time", "co-op", "contract", "internship"]
+
+# Regex patterns that disqualify a job outright
+deal_breakers:
+  - "(?i)10\\+ years"
+  - "(?i)security clearance"
+
+# ─────────────────────────────────────────────────────────
+# Skills — 5 categories matching the resume table
+# ─────────────────────────────────────────────────────────
+skills:
+  languages:
+    - { name: "Python",     level: "proficient" }
+
+  ai_llm:
+    - { name: "RAG",        level: "familiar" }
+
+  frontend:
+    - { name: "React",      level: "familiar" }
+
+  backend:
+    - { name: "FastAPI",    level: "familiar" }
+
+  tools_data:
+    - { name: "Git",        level: "proficient" }
+
+# ─────────────────────────────────────────────────────────
+# Projects — first-class section, separate from work experience
+# ─────────────────────────────────────────────────────────
+projects:
+  - id: "example-project"
+    title: "Example Project"
+    role: "Developer"
+    date: "Jan 2025"
+    url: ""                          # optional GitHub or live URL
+    context: "Personal Work"
+    bullets:
+      - id: "ex-1"
+        text: "Describe what you built and the impact in one sentence."
+        tags: ["python", "fastapi"]
+
+# ─────────────────────────────────────────────────────────
+# Work experience
+# ─────────────────────────────────────────────────────────
+experiences:
+  - id: "example-job"
+    type: "full_time"                # full_time | co_op | contract | internship | freelance
+    role: "Job Title"
+    org: "Company Name"
+    location: "Toronto, ON"
+    start: "Jan 2024"
+    end: "present"
+    bullets:
+      - id: "ex-job-1"
+        text: "Describe what you did and the outcome in one sentence."
+        tags: ["python"]
+
+# ─────────────────────────────────────────────────────────
+# Education
+# ─────────────────────────────────────────────────────────
+education:
+  - id: "example-school"
+    institution: "Your University"
+    credential: "B.Sc."
+    field: "Computer Science"
+    location: "Toronto, ON"
+    start: "Sep 2020"
+    end: "May 2024"
+
+# ─────────────────────────────────────────────────────────
+# Matcher tuning — most people leave defaults
+# ─────────────────────────────────────────────────────────
+matching_preferences:
+  weights:
+    skills_match:    0.40
+    domain_match:    0.25
+    seniority_fit:   0.15
+    location_fit:    0.10
+    company_signal:  0.10
+  action_priority:
+    freshness_bonus_24h: 15
+    freshness_bonus_72h: 8
+    freshness_bonus_7d:  3
+    stale_penalty_30d:  -20
+    direct_contact_bonus:   12
+    any_email_bonus:        5
+    salary_disclosed_bonus: 5
+    tier_1_bonus: 10
+  min_display_score: 45

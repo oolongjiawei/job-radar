@@ -1,0 +1,80 @@
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[margin=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{2C3E50}
+\hypersetup{colorlinks=true, urlcolor=accent}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist{nosep, leftmargin=*, itemsep=1pt, topsep=2pt}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill \textit{#2} \\
+  \textit{#3} \hfill \textit{#4} \vspace{1pt}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{<< p.identity.name | tex >>}} \\
+  \vspace{2pt}
+  \small
+  << p.identity.city | tex >>, << p.identity.province | tex >>
+  <% if p.identity.email %>$\cdot$ \href{mailto:<< p.identity.email >>}{<< p.identity.email | tex >>}<% endif %>
+  <% if p.identity.phone %>$\cdot$ << p.identity.phone | tex >><% endif %>
+  <% if p.identity.github %>$\cdot$ \href{<< p.identity.github >>}{github}<% endif %>
+  <% if p.identity.linkedin %>$\cdot$ \href{<< p.identity.linkedin >>}{linkedin}<% endif %>
+\end{center}
+
+<% if p.targets.career_narrative %>
+\section*{Summary}
+<< p.targets.career_narrative | tex >>
+<% endif %>
+
+<% if p.experiences %>
+\section*{Experience}
+<% for exp in p.experiences %>
+\role{<< exp.role | tex >>}{<< exp.org | tex >>}{<< exp.summary | tex >>}{<< exp.start | tex >> -- << exp.end | tex >>}
+<% if exp.bullets %>
+\begin{itemize}
+<% for b in exp.bullets %>
+  \item << b.text | tex >>
+<% endfor %>
+\end{itemize}
+<% endif %>
+\vspace{4pt}
+<% endfor %>
+<% endif %>
+
+<% if p.skills %>
+\section*{Skills}
+<% for category, items in p.skills.items() %>
+\textbf{<< category.replace('_', ' ').title() | tex >>:}
+<% for s in items %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\
+<% endfor %>
+<% endif %>
+
+<% if p.education %>
+\section*{Education}
+<% for ed in p.education %>
+\role{<< ed.degree | tex >>}{<< ed.institution | tex >>}{<< ed.field | tex >>}{<< ed.start | tex >> -- << ed.end | tex >>}
+<% if ed.highlights %>
+\begin{itemize}
+<% for h in ed.highlights %>
+  \item << h | tex >>
+<% endfor %>
+\end{itemize}
+<% endif %>
+\vspace{4pt}
+<% endfor %>
+<% endif %>
+
+\end{document}

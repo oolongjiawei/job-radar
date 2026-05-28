@@ -1,0 +1,52 @@
+# ─── Python ─────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ─── Virtual environments ───────────────────
+.venv/
+venv/
+env/
+
+# Note: uv.lock SHOULD be committed (reproducible builds).
+# Do NOT add it here.
+
+# ─── Secrets & local config ─────────────────
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+credentials.json
+
+# ─── Personal data (the example version IS committed) ─────
+backend/data/profile.yaml
+backend/data/jobs.db
+backend/data/*.db-journal
+
+# ─── Resume build artifacts ─────────────────
+backend/resumes/master/*.pdf
+backend/resumes/master/*.tex
+backend/resumes/master/*.log
+backend/resumes/master/*.aux
+backend/resumes/master/*.out
+backend/resumes/master/*.fls
+backend/resumes/master/*.fdb_latexmk
+backend/resumes/tailored/
+
+# ─── OS cruft ───────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+Thumbs.db
+
+# ─── IDE ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

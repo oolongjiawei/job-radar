@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "id": 4623384008,
+      "internal_job_id": 4423812008,
+      "title": "ML Engineer, RAG Platform",
+      "updated_at": "2026-05-25T18:43:01.234Z",
+      "first_published": "2026-05-20T14:00:00Z",
+      "requisition_id": "JR-123",
+      "location": { "name": "Toronto, Canada" },
+      "absolute_url": "https://job-boards.greenhouse.io/example/jobs/4623384008",
+      "metadata": null,
+      "company_name": "Example AI",
+      "content": "<p>We're building <strong>retrieval-augmented generation</strong> at scale.</p><p>Send a note to aidan.r@example.com or call +1 (416) 555-0172. Compensation is CA$130,000 - CA$170,000.</p><ul><li>3+ years experience</li><li>Python, LangGraph, FastAPI</li></ul>",
+      "departments": [{ "id": 1, "name": "Engineering" }],
+      "offices": [{ "id": 2, "name": "Toronto HQ", "location": "Toronto, ON" }]
+    },
+    {
+      "id": 4623384009,
+      "internal_job_id": 4423812009,
+      "title": "Remote Senior Engineer",
+      "updated_at": "2026-05-20T12:00:00Z",
+      "first_published": "2026-05-19T09:00:00Z",
+      "location": { "name": "Remote - Canada" },
+      "absolute_url": "https://job-boards.greenhouse.io/example/jobs/4623384009",
+      "content": "<p>Fully remote role. Apply at careers@example.com. Compensation USD $120k-$160k.</p>",
+      "departments": [{ "id": 1, "name": "Engineering" }],
+      "offices": []
+    }
+  ],
+  "meta": { "total": 2 }
+}

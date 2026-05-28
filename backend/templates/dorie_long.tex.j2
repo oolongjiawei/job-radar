@@ -1,0 +1,173 @@
+% ============================================================
+%  Dorie Long – Resume (Jinja2 template — generated from profile.yaml)
+%  Source: backend/templates/dorie_long.tex.j2
+%  Compile: xelatex (fontspec needs XeTeX or LuaTeX)
+% ============================================================
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[top=0.6in, bottom=0.6in, left=0.75in, right=0.75in]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+
+% ---------- fonts ----------
+\setmainfont{EB Garamond}[
+  ItalicFont = EB Garamond Italic,
+  BoldFont   = EB Garamond,
+  BoldItalicFont = EB Garamond Italic,
+]
+\newfontfamily\sectionfont{Abel}
+\newfontfamily\titlefont{Adamina}
+
+% ---------- hyperref ----------
+\hypersetup{colorlinks=true, urlcolor=black, linkcolor=black}
+
+% ---------- spacing ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.1pt}
+
+% ---------- section style: Abel uppercase + rule ----------
+\titleformat{\section}
+  {\sectionfont\fontsize{13}{15}\addfontfeature{LetterSpace=24.0}\selectfont\MakeUppercase}
+  {}
+  {0em}
+  {}
+  [\vspace{-12pt}\rule{\linewidth}{0.1pt}]
+
+\titlespacing*{\section}{0pt}{18pt}{0pt}
+
+% ---------- commands ----------
+
+\newcommand{\projectentry}[3]{%
+  \vspace{4pt}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\sectionfont\underline{\MakeUppercase{#1}}} & \\
+    {\sectionfont\normalsize #2}      & {\sectionfont\normalsize #3}
+  \end{tabularx}
+  \vspace{-4pt}
+}
+
+\newcommand{\workentry}[4]{%
+  \vspace{4pt}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\sectionfont\MakeUppercase{#1}} & {\sectionfont\normalsize #3} \\
+    {\sectionfont\normalsize #2} & {\sectionfont\normalsize #4}
+  \end{tabularx}
+  \vspace{-4pt}
+}
+
+\newcommand{\eduentry}[4]{%
+  \vspace{4pt}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\sectionfont\MakeUppercase{#1}} & {\sectionfont\normalsize #3} \\
+    #2   & {\sectionfont\normalsize #4}
+  \end{tabularx}
+}
+
+\newenvironment{bulletlist}{%
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt, parsep=0pt, topsep=1pt]
+  \normalsize
+}{%
+  \end{itemize}
+}
+
+% ============================================================
+\begin{document}
+\pagestyle{empty}
+
+% ==================== HEADER ====================
+\begin{center}
+  {\titlefont\fontsize{32}{36}\selectfont << p.identity.display_name | tex >>}\\[6pt]
+  {\sectionfont\normalsize
+  << p.identity.city | tex >>, << p.identity.country | tex >> \quad|\quad
+  \href{mailto:<< p.identity.email >>}{\underline{<< p.identity.email | tex >>}}<%- if p.identity.linkedin -%>
+   \quad|\quad
+  \href{<< p.identity.linkedin >>}{\underline{<< p.identity.linkedin | strip_url | tex >>}}<%- endif -%>
+<%- if p.identity.phone -%>
+   \quad|\quad
+  << p.identity.phone | tex >><%- endif -%>
+}
+\end{center}
+
+\vspace{0pt}
+
+<% if p.projects %>
+% ==================== PROJECTS ====================
+\section{Project}
+
+<% for proj in p.projects %>
+\projectentry{<% if proj.url %>\href{<< proj.url >>}{<< proj.title | tex >><% if proj.context %> | << proj.context | tex >><% endif %>}<% else %><< proj.title | tex >><% if proj.context %> | << proj.context | tex >><% endif %><% endif %>}
+  {<< proj.role | tex >>}
+  {<< proj.date | tex >>}
+
+<% if proj.bullets %>
+\begin{bulletlist}
+<% for b in proj.bullets %>
+  \item << b.text | tex >>
+<% endfor %>
+\end{bulletlist}
+<% endif %>
+
+<% endfor %>
+<% endif %>
+
+% ==================== TECHNICAL SKILLS ====================
+\section{Technical Skills}
+
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+<% if p.skills.languages -%>
+  \textbf{Languages}     & <% for s in p.skills.languages %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\[1pt]
+<% endif -%>
+<% if p.skills.ai_llm -%>
+  \textbf{AI / LLM}      & <% for s in p.skills.ai_llm %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\[1pt]
+<% endif -%>
+<% if p.skills.frontend -%>
+  \textbf{Frontend}      & <% for s in p.skills.frontend %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\[1pt]
+<% endif -%>
+<% if p.skills.backend -%>
+  \textbf{Backend}       & <% for s in p.skills.backend %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\[1pt]
+<% endif -%>
+<% if p.skills.tools_data -%>
+  \textbf{Tools \& Data} & <% for s in p.skills.tools_data %><< s.name | tex >><% if not loop.last %>, <% endif %><% endfor %> \\
+<% endif -%>
+\end{tabularx}
+
+<% if p.experiences %>
+% ==================== WORK EXPERIENCE ====================
+\section{Work Experience}
+
+<% for exp in p.experiences %>
+\workentry{<< exp.org | tex >>}
+  {<< exp.role | tex >>}
+  {<< exp.location | tex >>}
+  {<< exp.start | tex >> -- << exp.end | tex >>}
+
+<% if exp.bullets %>
+\begin{bulletlist}
+<% for b in exp.bullets %>
+  \item << b.text | tex >>
+<% endfor %>
+\end{bulletlist}
+<% endif %>
+
+<% endfor %>
+<% endif %>
+
+<% if p.education %>
+% ==================== EDUCATION ====================
+\section{Education}
+
+<% for ed in p.education %>
+\eduentry{<< ed.institution | tex >>}
+  {<< ed.credential | tex >><% if ed.field %> -- << ed.field | tex >><% endif %>}
+  {<< ed.location | tex >>}
+  {<< ed.start | tex >> -- << ed.end | tex >>}
+
+<% endfor %>
+<% endif %>
+
+\end{document}

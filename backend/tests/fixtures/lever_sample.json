@@ -1,0 +1,37 @@
+[
+  {
+    "id": "abc-123-def-456",
+    "text": "Senior ML Engineer",
+    "createdAt": 1747584000000,
+    "categories": {
+      "location": "Toronto, ON",
+      "team": "AI Platform",
+      "commitment": "Full-time",
+      "department": "Engineering"
+    },
+    "workplaceType": "hybrid",
+    "descriptionPlain": "We are looking for an ML engineer.",
+    "description": "<p>We're hiring an ML engineer. Reach out to maria.chen@example-lever.com. Salary range CA$120,000-CA$160,000.</p>",
+    "lists": [
+      {
+        "text": "Responsibilities",
+        "content": "<li>Ship LLM-powered features</li><li>Own evaluation pipelines</li>"
+      }
+    ],
+    "hostedUrl": "https://jobs.lever.co/example-lever/abc-123",
+    "applyUrl": "https://jobs.lever.co/example-lever/abc-123/apply"
+  },
+  {
+    "id": "xyz-789",
+    "text": "Backend Engineer (Remote)",
+    "createdAt": 1747497600000,
+    "categories": {
+      "location": "Remote - North America",
+      "team": "Platform",
+      "commitment": "Full-time"
+    },
+    "workplaceType": "remote",
+    "description": "<p>Remote backend role. Apply via the link below.</p>",
+    "hostedUrl": "https://jobs.lever.co/example-lever/xyz-789"
+  }
+]

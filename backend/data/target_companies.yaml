@@ -1,0 +1,296 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# target_companies.yaml — Toronto AI/ML 候选名单
+#
+# 用途:由 fetcher 按这个列表轮询各家公司的 ATS endpoint
+# 维护方式:发现新公司就加,投了不喜欢的就移到 archived
+#
+# ats 字段取值:
+#   greenhouse  → https://boards-api.greenhouse.io/v1/boards/{slug}/jobs
+#   lever       → https://api.lever.co/v0/postings/{slug}?mode=json
+#   ashby       → https://api.ashbyhq.com/posting-api/job-board/{slug}
+#   workable    → https://apply.workable.com/api/v3/accounts/{slug}/jobs
+#   workday     → 需要单独 endpoint,标记 url
+#   custom      → 公司自建,需要专门写 fetcher 或暂时跳过
+#   unknown     → 还没验证,跑 fetcher 时会自动 fallback
+#
+# slug 字段:从 ATS URL 里提取的标识符
+#   例 https://job-boards.greenhouse.io/ada18/  → slug: ada18
+#   注意:很多公司因为重名会带后缀(ada→ada18, cohere可能→cohereinc)
+#   实际跑之前用 scripts/verify_ats.py 跑一遍验证
+#
+# 验证状态 (verified):
+#   true  → 已通过 ATS API 实际验证返回 200 + 有岗位
+#   false → 从公开 job posting URL 推断的 slug,需要本地跑一遍验证
+#
+# tier 字段(影响 matcher 的最低显示分数):
+#   1 = dream:即使匹配度低也通知我
+#   2 = strong fit:正常匹配阈值
+#   3 = backup:高匹配度才显示
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "2026.05.26"
+
+# ═════════════════════════════════════════════════════════════════════════════
+# TIER 1 — Dream companies(Toronto AI/ML 旗舰)
+# ═════════════════════════════════════════════════════════════════════════════
+tier_1:
+  - name: "Cohere"
+    domain: "cohere.com"
+    ats: "greenhouse"
+    slug: "cohere"               # 待验证,可能是 cohereinc
+    verified: false
+    careers_url: "https://cohere.com/careers"
+    notes: |
+      Toronto 总部 LLM 公司,Aidan Gomez 创立。
+      450+ 员工,做 enterprise LLM (Command 系列)。
+      研究+工程混合岗位多。Vector Institute 关联。
+
+  - name: "Cohere For AI"
+    domain: "cohere.com"
+    ats: "greenhouse"
+    slug: "cohereforai"          # 待验证
+    verified: false
+    careers_url: "https://cohere.com/research/careers"
+    notes: "Cohere 的非营利研究部门,scholars program 也走这里。"
+
+  - name: "Layer 6 AI"
+    domain: "layer6.ai"
+    ats: "unknown"               # TD Bank 收购后可能走 TD Workday
+    slug: ""
+    verified: false
+    careers_url: "https://layer6.ai/careers"
+    notes: |
+      TD Bank 的 AI center of excellence。Vector Institute 联合创立。
+      ⚠️ 注意:可能走 TD 集团 Workday,需要单独处理。
+
+  - name: "Borealis AI"
+    domain: "borealisai.com"
+    ats: "workday"
+    slug: ""                     # RBC 集团 Workday,需要找具体 URL
+    workday_url: "https://rbc.wd3.myworkdayjobs.com/"
+    verified: false
+    careers_url: "https://www.borealisai.com/careers/"
+    notes: |
+      RBC 旗下 ML 研究院。强学术导向,多发 NeurIPS/ICML。
+      ⚠️ 走 RBC Workday,需要单独 fetcher。
+
+  - name: "Vector Institute"
+    domain: "vectorinstitute.ai"
+    ats: "custom"
+    slug: ""
+    verified: false
+    careers_url: "https://vectorinstitute.ai/careers/"
+    notes: |
+      非营利研究机构本身。机会少但质量极高(research engineer等)。
+      也运营 talenthub.vectorinstitute.ai 聚合关联公司岗位。
+
+  - name: "Xanadu Quantum Technologies"
+    domain: "xanadu.ai"
+    ats: "lever"                 # 之前在 entrepreneurs.utoronto.ca 见过,需验证
+    slug: "xanadu"
+    verified: false
+    careers_url: "https://xanadu.ai/careers"
+    notes: |
+      Photonic quantum computing,PennyLane 开源项目。
+      ⚠️ 如果你对量子 ML 感兴趣才加(技术栈跨度大)。
+
+# ═════════════════════════════════════════════════════════════════════════════
+# TIER 2 — Strong fit(在 Toronto 有 ML/AI engineering 岗位的 scale-up / 大厂)
+# ═════════════════════════════════════════════════════════════════════════════
+tier_2:
+  - name: "Ada"
+    domain: "ada.cx"
+    ats: "greenhouse"
+    slug: "ada18"                # ✓ 从 job-boards.greenhouse.io/ada18 确认
+    verified: true
+    careers_url: "https://www.ada.cx/careers/"
+    notes: "AI customer service automation,Toronto 公司,LLM-heavy stack。"
+
+  - name: "Wealthsimple"
+    domain: "wealthsimple.com"
+    ats: "greenhouse"
+    slug: "wealthsimple"         # 待验证
+    verified: false
+    careers_url: "https://www.wealthsimple.com/en-ca/careers"
+    notes: "Fintech,Toronto 总部,ML 用在 personalization / fraud。"
+
+  - name: "StackAdapt"
+    domain: "stackadapt.com"
+    ats: "greenhouse"
+    slug: "stackadapt-confidential"  # ✓ 从 job posting 确认
+    verified: true
+    careers_url: "https://www.stackadapt.com/careers"
+    notes: "AdTech,Toronto 总部,有 ML intern + 正职岗位。"
+
+  - name: "Caseware"
+    domain: "caseware.com"
+    ats: "lever"
+    slug: "caseware"             # ✓ 从 jobs.lever.co/caseware 确认
+    verified: true
+    careers_url: "https://www.caseware.com/careers/"
+    notes: "审计科技,有 applied data science 团队,hybrid Toronto。"
+
+  - name: "Deep Genomics"
+    domain: "deepgenomics.com"
+    ats: "lever"
+    slug: "deepgenomics"         # ✓ 从 jobs.lever.co/deepgenomics 确认
+    verified: true
+    careers_url: "https://www.deepgenomics.com/careers/"
+    notes: "Computational biology + ML for drug discovery,Toronto 总部。"
+
+  - name: "BlueCat Networks"
+    domain: "bluecatnetworks.com"
+    ats: "lever"
+    slug: "bluecatnetworks"      # ✓ 确认
+    verified: true
+    careers_url: "https://bluecatnetworks.com/careers/"
+    notes: "DNS/network infra,Toronto hybrid,开始集成 AI/ML 到平台。"
+
+  - name: "Magnet Forensics"
+    domain: "magnetforensics.com"
+    ats: "lever"
+    slug: "magnetforensics"      # ✓ 确认
+    verified: true
+    careers_url: "https://www.magnetforensics.com/careers/"
+    notes: "数字取证 + ML,Waterloo/Toronto 混合,有 AI Research 团队。"
+
+  - name: "Cerebras Systems"
+    domain: "cerebras.net"
+    ats: "greenhouse"
+    slug: "cerebrassystems"      # ✓ 从 job-boards.greenhouse.io/cerebrassystems 确认
+    verified: true
+    careers_url: "https://www.cerebras.net/careers/"
+    notes: "AI 硬件 + ML systems,Toronto 是其中一个办公室(hybrid)。"
+
+  - name: "Samsung AI Research Centre Toronto"
+    domain: "samsung.com"
+    ats: "greenhouse"
+    slug: "saictoronto"          # ✓ 从 job-boards.greenhouse.io/saictoronto 确认
+    verified: true
+    careers_url: "https://www.sait.samsung.com/"
+    notes: |
+      Samsung 在 Toronto 的 AI 研究院,主要做 CV/NLP/Systems。
+      ⚠️ 多数是 research scientist / PhD intern,senior 难度高。
+
+  - name: "Fullscript"
+    domain: "fullscript.com"
+    ats: "lever"
+    slug: "fullscript"           # ✓ 从 jobs.lever.co/fullscript 确认
+    verified: true
+    careers_url: "https://fullscript.com/careers"
+    notes: "Health tech,Ottawa/Toronto/Calgary remote,有 ML/AI 团队。"
+
+  - name: "Valence"
+    domain: "valence.co"
+    ats: "lever"
+    slug: "valence"              # ✓ 确认
+    verified: true
+    careers_url: "https://www.valence.co/careers"
+    notes: "AI for leadership/workforce,NYC/Toronto hybrid 或 remote。"
+
+  - name: "Affinity"
+    domain: "affinity.co"
+    ats: "greenhouse"
+    slug: "affinity"             # ✓ 从 job-boards.greenhouse.io/affinity 确认
+    verified: true
+    careers_url: "https://www.affinity.co/careers"
+    notes: "关系智能 SaaS,有 AI Platform 团队,Toronto remote 友好。"
+
+  - name: "Shopify"
+    domain: "shopify.com"
+    ats: "custom"                # 自建 careers 系统,需要专门 fetcher
+    slug: ""
+    verified: false
+    careers_url: "https://www.shopify.com/careers"
+    notes: |
+      ⚠️ 自建 careers 系统(不是 Greenhouse/Lever)。
+      Remote-first,有 Data Science / ML / Commerce AI 团队。
+      暂时跳过自动抓取,手动 watch。
+
+# ═════════════════════════════════════════════════════════════════════════════
+# TIER 3 — Backup(覆盖较广,质量参差,只看高匹配度的)
+# ═════════════════════════════════════════════════════════════════════════════
+tier_3:
+  - name: "Intuition Machines (hCaptcha)"
+    domain: "imachines.com"
+    ats: "unknown"
+    slug: ""
+    verified: false
+    careers_url: "https://www.imachines.com/careers/"
+    notes: "ML for security/CAPTCHA,distributed team,Toronto 有人。"
+
+  - name: "ComplyAdvantage"
+    domain: "complyadvantage.com"
+    ats: "unknown"
+    slug: ""
+    verified: false
+    careers_url: "https://complyadvantage.com/careers/"
+    notes: "AML/financial crime detection,ML-heavy,Toronto 是办公室之一。"
+
+  - name: "Adeptmind"
+    domain: "adeptmind.ai"
+    ats: "unknown"
+    slug: ""
+    verified: false
+    careers_url: "https://www.adeptmind.ai/careers"
+    notes: "Toronto 本地 e-commerce 搜索 AI 公司,小团队。"
+
+  - name: "Private AI"
+    domain: "private-ai.com"
+    ats: "unknown"
+    slug: ""
+    verified: false
+    careers_url: "https://www.private-ai.com/careers/"
+    notes: "Vector Institute 关联,Privacy-preserving NLP,Toronto 小团队。"
+
+  - name: "Signal 1"
+    domain: "signal1.ai"
+    ats: "unknown"
+    slug: ""
+    verified: false
+    careers_url: "https://signal1.ai/"
+    notes: "Layer 6 + St. Michael's Hospital spin-off,clinical AI。"
+
+  - name: "Gusto"
+    domain: "gusto.com"
+    ats: "greenhouse"
+    slug: "gusto"
+    verified: true               # ✓ 从 job-boards.greenhouse.io/gusto 确认
+    careers_url: "https://gusto.com/about/careers"
+    notes: "Payroll/HR SaaS,Toronto 有岗位,看到 AI/ML 高级岗。CAD 200-250k 档。"
+
+# ═════════════════════════════════════════════════════════════════════════════
+# WATCHLIST — 不确定是否真在招,但值得关注
+# ═════════════════════════════════════════════════════════════════════════════
+watchlist:
+  # Kinectrics 关联生态(因为你已经在 Kinectrics 做项目)
+  - name: "Bruce Power"
+    notes: "Nuclear 行业 AI/data 应用,Kinectrics 客户生态。"
+  - name: "OPG (Ontario Power Generation)"
+    notes: "同上,核电站运营商。"
+  - name: "AtkinsRéalis (formerly SNC-Lavalin)"
+    notes: "工程咨询,有 digital/AI 转型团队。"
+  # 加拿大 AI/robotics
+  - name: "Waabi"
+    notes: "Raquel Urtasun 创立的自动驾驶公司,Toronto。CV/ML heavy。"
+  - name: "Tenstorrent"
+    notes: "AI chip 公司,Toronto 总部,有 ML compiler / kernel 岗位。"
+  - name: "Untether AI"
+    notes: "AI 推理芯片,Toronto 总部。"
+
+# ═════════════════════════════════════════════════════════════════════════════
+# ARCHIVED — 投过/不感兴趣/已离开市场
+# ═════════════════════════════════════════════════════════════════════════════
+archived: []
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 政府 / 公共部门(单独 fetcher 处理,不在 ATS 列表里)
+# ═════════════════════════════════════════════════════════════════════════════
+public_sector_notes: |
+  这些走单独的 fetcher,不通过 ATS API:
+  - jobbank.gc.ca       → fetchers/boards/jobbank_html.py
+  - gojobs.gov.on.ca    → fetchers/boards/ontario_ops.py (可选)
+  - canada.ca/en/services/jobs/opportunities → 联邦公务员
+  
+  Kinectrics 关联视角:OPG / Bruce Power / AECL 等核电运营商
+  常通过 jobbank 发布 nuclear digital / AI 岗位。
